@@ -2,6 +2,6 @@
 
 {% block content %}
 
-Logged in as {{ user.username }}
+{% if user.is_authenticated %} Logged in as {{ user.username }} {% else %} LOG IN FROM THE <a href="/accounts/login">login</a>! {% endif %}
 
 {% endblock %}

@@ -12,7 +12,7 @@
             <li><a href="/">Home</a></li>
             <li><a href="/calendar/">Calendar</a></li>
             <li><a href="/accounts/login">Login</a></li>
-            <li><a href="/accounts/logout">Logout</a></li>
+            <li><form method="post" action="{% url 'logout' %}"">{% csrf_token %}<button>Logout</button></form></li>
         </ul>
         {% endblock %}
     </div>

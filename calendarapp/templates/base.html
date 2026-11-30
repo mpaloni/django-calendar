@@ -10,7 +10,8 @@
         {% block sidebar %}
         <ul>
             <li><a href="/">Home</a></li>
-            <li><a href="/calendar/">Calendar</a></li>
+            <li><a href="{% url 'calendar_list' %}">Calendars</a></li>
+            <li><a href="/registration">Create new account</a></li>
             <li><a href="/accounts/login">Login</a></li>
             <li><form method="post" action="{% url 'logout' %}"">{% csrf_token %}<button>Logout</button></form></li>
         </ul>

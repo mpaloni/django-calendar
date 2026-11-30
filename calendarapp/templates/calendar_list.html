@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% if calendar_list %}
+    <ul>
+    {% for calendar in calendar_list %}
+        <li><a href="/calendars/{{ calendar.id }}/">{{ calendar.headline }} - {{ calendar.description }}</a></li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No calendars are available.</p>
+{% endif %}
+
+<form action="/calendars/" method="post">
+    {% csrf_token %}
+    {{ form }}
+    <ul><input type="submit" value="Submit"></ul>
+</form>
+
+{% endblock %}

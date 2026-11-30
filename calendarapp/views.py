@@ -4,6 +4,7 @@ from django.http import HttpResponseRedirect
 
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
+from django.shortcuts import redirect
 from .forms import CalendarForm
 from .models import Calendar
 
@@ -39,9 +40,9 @@ def calendar_list(request):
             new_calendar = calendar.save(commit=False)
             new_calendar.owner = request.user
             new_calendar.save()
-            return HttpResponseRedirect("/calendars")
+            return redirect("calendar_list")
         else:
             return render(request, "calendar_list.html", {"form":calendar, "calendar_list": Calendar.objects.filter(owner=request.user)})
     else:
-        calendar = CalendarForm(request.POST)
+        calendar = CalendarForm()
         return render(request, "calendar_list.html", {"form":calendar, "calendar_list": Calendar.objects.filter(owner=request.user)})

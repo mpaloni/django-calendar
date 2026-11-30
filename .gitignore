@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+
+# Local database (created with migrate)
+db.sqlite3
+
+# Virtual environments
+.venv/
+venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

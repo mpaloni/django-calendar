@@ -8,6 +8,7 @@ class Calendar(models.Model):
     description = models.CharField(max_length=300)
 
 class Event(models.Model):
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     calendar = models.ForeignKey(Calendar, on_delete=models.CASCADE)
     headline = models.CharField(default="Meeting", max_length=30)
     description = models.CharField(default="Description", max_length=300)
